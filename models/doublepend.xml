@@ -1,0 +1,50 @@
+<mujoco>
+	<option timestep="0.002" iterations="50" solver="PGS" tolerance="1e-10">
+	</option>
+	<default>
+		<joint damping="0.1" stiffness="0" armature="0.01"/>
+		<geom friction="1 0.5 0.5" density="1000"/>
+	</default>
+
+	<asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  	</asset>
+
+	<worldbody>
+		<light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+		<geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+		<camera name="fixed" pos="0 0 5" xyaxes="1 0 0 0 1 0" mode="fixed"/>
+		<body name="link1" pos="0 0 2.5" euler="0 180 0">
+			<joint name="joint1" type="hinge" pos="0 0 0" axis="1 0 0" />
+			<geom name="link1" type="capsule" size="0.1 0.5" pos="0 0 0.5" rgba="0.9 0 0 1" mass="1" condim="1"/>
+			<body name="link2" pos="0 0 1">
+				<joint name="joint2" type="hinge" pos="0 0 0" axis="1 0 0" />
+				<geom name="link2" type="capsule" size="0.1 0.5" pos="0 0 0.5" mass="1" condim="1"/>
+				</body>
+		</body>
+	</worldbody>
+
+	<actuator>
+		<!-- Motor actuators for controlling the joints -->
+		<motor name="motor1" joint="joint1" gear="1" ctrllimited="true" ctrlrange="-15 15"/>
+		<!-- <motor name="motor2" joint="joint2" gear="1" ctrllimited="true" ctrlrange="-100 100"/> -->
+	</actuator>
+
+	<sensor >
+		<!-- Joint position sensors -->
+		<jointpos name="joint1_pos" joint="joint1" noise="0.00"/>
+		<jointpos name="joint2_pos" joint="joint2" noise="0.00"/>
+		<!-- Joint velocity sensors -->
+		<jointvel name="joint1_vel" joint="joint1" noise="0.00"/>
+		<jointvel name="joint2_vel" joint="joint2" noise="0.00"/>
+	</sensor>
+
+	<keyframe>
+		<key name="start" qpos="0.01 0">
+		</key>
+		<key name="end" qpos="3.1415 0"/>
+	</keyframe>
+</mujoco>
